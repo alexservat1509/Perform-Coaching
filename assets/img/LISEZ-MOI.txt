@@ -1,0 +1,12 @@
+Images du site Perform Coaching
+
+logo/
+  logo-symbole.svg            symbole blanc + or, pour fonds sombres (version principale)
+  logo-symbole-fond-clair.svg symbole noir + or, pour fonds blancs ou clairs
+  logo-symbole-noir.svg       tout noir, pour l'aplat or ou une impression une couleur
+  logo-symbole-blanc.svg      tout blanc, pour une photo ou un fond foncé
+  logo-reseaux-1080.png       photo de profil réseaux sociaux (1080 x 1080)
+
+favicon.svg / apple-touch-icon.png : icônes de l'onglet et de l'écran d'accueil iPhone.
+
+Photos : à déposer ici, format .jpg ou .webp, 2000 px de large maximum.

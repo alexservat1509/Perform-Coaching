@@ -1,0 +1,10 @@
+# Outils locaux (aperçu du site, réglages de l'éditeur)
+.claude/
+
+# Planches de travail internes, à ne pas publier
+_propositions/
+
+# Fichiers système
+Thumbs.db
+desktop.ini
+.DS_Store
