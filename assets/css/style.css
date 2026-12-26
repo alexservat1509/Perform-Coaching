@@ -3457,10 +3457,6 @@ body.visionneuse-ouverte {
 
 /* 10 quatervicies. PAGE STAGES ------------------------------------------- */
 
-/* Place pour la photo ronde de l'avis, qui dépasse au-dessus de la carte */
-.stages-experience__avis {
-  padding-top: 52px;
-}
 .stages-dates {
   display: flex;
   flex-wrap: wrap;
