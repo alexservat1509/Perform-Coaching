@@ -6,7 +6,9 @@
    4. Sommaire des pages légales (lien actif)
    5. Formulaire de contact (vérification + envoi)
    6. Galerie photo : visionneuse plein écran
-   7. Vidéo d'accueil : lecture automatique + bouton pause
+   7. Vidéo d'accueil : lecture automatique et continue
+   8. Prestations : flèches de défilement horizontal
+   9. Carte cadeau : choix du montant et paiement Stripe
    ========================================================================== */
 
 (function () {
@@ -85,7 +87,7 @@
     });
 
     // Repasse en desktop : on referme proprement
-    window.matchMedia("(min-width: 1081px)").addEventListener("change", function (mq) {
+    window.matchMedia("(min-width: 1261px)").addEventListener("change", function (mq) {
       if (mq.matches && menu.classList.contains("est-ouvert")) fermerMenu(false);
     });
   }
@@ -143,7 +145,7 @@
     });
   }
 
-  /* 5. FORMULAIRE DE CONTACT -------------------------------------------- */
+  /* 5. FORMULAIRES (contact, rétractation) ------------------------------ */
   var formulaire = document.querySelector("[data-formulaire]");
 
   if (formulaire) {
@@ -156,6 +158,17 @@
     var piege = formulaire.querySelector("#site_web");
     var succes = document.querySelector("[data-formulaire-succes]");
     var dejaTente = false;
+    var adresse = formulaire.getAttribute("data-envoi");
+
+    /* Rétractation : l'adresse du script Google est dans liens-stripe.js.
+       L'identifiant évite un double enregistrement si l'envoi est relancé. */
+    var retractation = formulaire.hasAttribute("data-retractation");
+    if (retractation) {
+      var lienScript = window.RETRACTATION_CARTE_CADEAU || "";
+      adresse = lienScript.indexOf("https://script.google.com/") === 0 ? lienScript : "";
+      formulaire.elements.identifiant.value =
+        Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+    }
 
     var motifEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     var motifTel = /^(?:(?:\+|00)33[\s.-]?|0)[1-9](?:[\s.-]?\d{2}){4}$/;
@@ -218,7 +231,6 @@
       // Un robot a rempli le champ invisible : on ignore sans rien dire
       if (piege && piege.value) return;
 
-      var adresse = formulaire.getAttribute("data-envoi");
       if (!adresse) {
         afficherStatut("info", formulaire.getAttribute("data-message-non-relie"));
         return;
@@ -235,6 +247,15 @@
       })
         .then(function (reponse) {
           if (!reponse.ok) throw new Error("Envoi refusé : " + reponse.status);
+          return retractation ? reponse.json() : null;
+        })
+        .then(function (retour) {
+          if (retractation) {
+            /* Le script Google répond toujours 200 : seul « ok » prouve l'enregistrement */
+            if (!retour || !retour.ok) throw new Error("Rétractation non enregistrée");
+            succes.querySelector("[data-retractation-date]").textContent = retour.date;
+            succes.querySelector("[data-retractation-email]").textContent = formulaire.elements.email.value.trim();
+          }
           formulaire.hidden = true;
           if (succes) {
             succes.hidden = false;
@@ -329,38 +350,121 @@
   }
 
   /* 7. VIDÉO D'ACCUEIL --------------------------------------------------- */
+  // Lecture automatique et continue, sans bouton pause.
   var videoFond = document.querySelector("[data-video-fond]");
-  var boutonPause = document.querySelector("[data-video-pause]");
 
   if (videoFond) {
-    var majBoutonPause = function () {
-      if (!boutonPause) return;
-      var enPause = videoFond.paused;
-      boutonPause.classList.toggle("est-en-pause", enPause);
-      boutonPause.setAttribute("aria-label", enPause ? "Lire la vidéo" : "Mettre la vidéo en pause");
-    };
-
     var lancerVideo = function () {
+      if (document.hidden || !videoFond.paused) return;
       videoFond.muted = true; // indispensable pour la lecture automatique
       var promesse = videoFond.play();
-      if (promesse && promesse.catch) promesse.catch(majBoutonPause);
+      if (promesse && promesse.catch) promesse.catch(function () {});
     };
 
-    videoFond.addEventListener("play", majBoutonPause);
-    videoFond.addEventListener("pause", majBoutonPause);
+    lancerVideo();
+    videoFond.addEventListener("canplay", lancerVideo);
 
-    // Préférence « réduire les animations » : on reste sur l'affiche
-    if (!reduitMouvement.matches) lancerVideo();
-    majBoutonPause();
+    // Le navigateur l'a mise en pause (onglet quitté, économie d'énergie…) : on relance
+    videoFond.addEventListener("pause", function () {
+      window.setTimeout(lancerVideo, 150);
+    });
+    document.addEventListener("visibilitychange", lancerVideo);
+    window.addEventListener("pageshow", lancerVideo);
 
-    if (boutonPause) {
-      boutonPause.addEventListener("click", function () {
-        if (videoFond.paused) {
-          lancerVideo();
-        } else {
-          videoFond.pause();
-        }
-      });
-    }
+    // Lecture automatique bloquée (ex. iPhone en mode économie d'énergie) :
+    // elle démarre au premier geste du visiteur sur la page
+    ["pointerdown", "touchstart", "keydown", "scroll"].forEach(function (evenement) {
+      window.addEventListener(evenement, lancerVideo, { passive: true });
+    });
   }
+
+  /* 8. PRESTATIONS : DÉFILEMENT HORIZONTAL ------------------------------- */
+  document.querySelectorAll("[data-defile]").forEach(function (bloc) {
+    var liste = bloc.querySelector("[data-defile-liste]");
+    var precedent = bloc.querySelector("[data-defile-precedent]");
+    var suivant = bloc.querySelector("[data-defile-suivant]");
+    if (!liste || !precedent || !suivant || liste.children.length < 2) return;
+
+    // Un clic avance d'une carte. La carte visée est mémorisée pendant l'animation :
+    // plusieurs clics rapides avancent d'autant de cartes
+    var cible = null;
+    var finDefilement;
+    var pas = function () {
+      return liste.children[1].offsetLeft - liste.children[0].offsetLeft;
+    };
+    var defiler = function (sens) {
+      var depart = cible === null ? Math.round(liste.scrollLeft / pas()) : cible;
+      var derniere = Math.round((liste.scrollWidth - liste.clientWidth) / pas());
+      cible = Math.max(0, Math.min(derniere, depart + sens));
+      liste.scrollTo({ left: cible * pas(), behavior: reduitMouvement.matches ? "auto" : "smooth" });
+    };
+    // aria-disabled plutôt que disabled : le bouton garde le focus clavier en bout de liste
+    var majFleches = function () {
+      var fin = liste.scrollWidth - liste.clientWidth;
+      precedent.setAttribute("aria-disabled", String(liste.scrollLeft <= 2));
+      suivant.setAttribute("aria-disabled", String(liste.scrollLeft >= fin - 2));
+    };
+
+    precedent.addEventListener("click", function () { defiler(-1); });
+    suivant.addEventListener("click", function () { defiler(1); });
+    liste.addEventListener("scroll", function () {
+      majFleches();
+      window.clearTimeout(finDefilement);
+      finDefilement = window.setTimeout(function () { cible = null; }, 250);
+    }, { passive: true });
+    window.addEventListener("resize", majFleches);
+    majFleches();
+  });
+  /* 9. CARTE CADEAU : CHOIX DU MONTANT ----------------------------------- */
+  /* Un lien de paiement Stripe par montant (assets/js/liens-stripe.js).
+     Si le lien manque, le bouton n'ouvre rien et invite à contacter Romain. */
+  var achat = document.querySelector("[data-achat-carte]");
+
+  if (achat) {
+    var liensCarte = window.LIENS_CARTE_CADEAU || {};
+    var curseur = achat.querySelector('input[type="range"]');
+    var boutonAchat = achat.querySelector("[data-acheter]");
+    var messageAchat = achat.querySelector("[data-achat-message]");
+    var boutonsPas = achat.querySelectorAll("[data-pas]");
+
+    var lienDuMontant = function () {
+      var lien = liensCarte[curseur.value] || "";
+      return lien.indexOf("https://buy.stripe.com/") === 0 ? lien : "";
+    };
+
+    var majMontant = function () {
+      var montant = Number(curseur.value);
+      var min = Number(curseur.min);
+      var max = Number(curseur.max);
+      achat.querySelector("[data-montant]").textContent = montant;
+      achat.querySelector("[data-acheter-texte]").textContent = "Acheter la carte de " + montant + "\u00a0€";
+      curseur.setAttribute("aria-valuetext", montant + " euros");
+      curseur.style.setProperty("--rempli", ((montant - min) / (max - min)) * 100 + "%");
+      boutonsPas.forEach(function (b) {
+        b.disabled = b.getAttribute("data-pas") === "-1" ? montant <= min : montant >= max;
+      });
+      boutonAchat.href = lienDuMontant() || "contact.html";
+      messageAchat.textContent = "";
+    };
+
+    curseur.addEventListener("input", majMontant);
+    boutonsPas.forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.getAttribute("data-pas") === "-1") curseur.stepDown();
+        else curseur.stepUp();
+        majMontant();
+      });
+    });
+    boutonAchat.addEventListener("click", function (e) {
+      if (lienDuMontant()) return;
+      e.preventDefault();
+      messageAchat.textContent =
+        "Le paiement en ligne n'est pas encore ouvert. Pour offrir une carte cadeau, appelez Romain au 06\u00a080\u00a077\u00a053\u00a042.";
+    });
+    achat.addEventListener("submit", function (e) { e.preventDefault(); });
+    /* Retour depuis Stripe : le navigateur peut avoir gardé l'ancien montant */
+    window.addEventListener("pageshow", majMontant);
+    majMontant();
+  }
+
 })();

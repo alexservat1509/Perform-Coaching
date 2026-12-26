@@ -10,7 +10,10 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Perform Coaching — Coach sportif et salle de sport à Mazères-sur-Salat">
   <meta property="og:description" content="Perform Coaching, coach sportif à Mazères-sur-Salat (Haute-Garonne) : football, rugby, préparation physique et remise en forme, en individuel ou en groupe.">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:url" content="https://performcoaching.net/">
+  <link rel="canonical" href="https://performcoaching.net/">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,25 +28,22 @@
   <header class="header" data-header>
     <div class="conteneur header__interieur">
       <a class="marque" href="index.html" aria-label="Perform Coaching — retour à l'accueil">
-        <svg class="marque__logo" viewBox="0 0 99 80" aria-hidden="true" focusable="false">
-          <path class="marque__barre" fill="#FFFFFF" d="M0.67 76.87Q0 80 3.2 80L18.8 80Q22 80 22.67 76.87L28.99 47.13Q29.65 44 26.45 44L10.85 44Q7.65 44 6.99 47.13Z"/>
-          <path class="marque__barre" fill="#FFFFFF" d="M30.67 76.87Q30 80 33.2 80L48.8 80Q52 80 52.67 76.87L63.66 25.13Q64.33 22 61.13 22L45.53 22Q42.33 22 41.66 25.13Z"/>
-          <path class="marque__barre marque__barre--or" fill="#E8B23A" d="M60.67 76.87Q60 80 63.2 80L78.8 80Q82 80 82.67 76.87L98.34 3.13Q99 0 95.8 0L80.2 0Q77 0 76.34 3.13Z"/>
-        </svg>
-        <span class="marque__nom">Perform Coaching</span>
+        <img class="marque__logo" src="assets/img/logo/perform-coaching-fond-sombre-480.png" width="480" height="197" alt="Perform Coaching">
       </a>
 
       <nav class="nav" aria-label="Navigation principale">
         <ul class="nav__liste">
           <li><a class="nav__lien" href="index.html" aria-current="page">Accueil</a></li>
           <li><a class="nav__lien" href="coaching.html">Coaching</a></li>
+          <li><a class="nav__lien" href="stages.html">Stages</a></li>
           <li><a class="nav__lien" href="a-propos.html">À propos</a></li>
           <li><a class="nav__lien" href="la-salle.html">La salle</a></li>
+          <li><a class="nav__lien" href="carte-cadeaux.html">Carte cadeaux</a></li>
           <li><a class="nav__lien" href="contact.html">Contact</a></li>
         </ul>
       </nav>
 
-      <a class="btn btn--or btn--petit header__cta" href="contact.html">Prendre rendez-vous <svg class="btn__fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--or btn--petit header__cta" href="contact.html">Réserver <svg class="btn__fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 
       <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu">
         <span class="burger__barre"></span>
@@ -59,13 +59,15 @@
       <ul class="menu-mobile__liste">
         <li><a class="menu-mobile__lien" href="index.html" aria-current="page">Accueil</a></li>
         <li><a class="menu-mobile__lien" href="coaching.html">Coaching</a></li>
+        <li><a class="menu-mobile__lien" href="stages.html">Stages</a></li>
         <li><a class="menu-mobile__lien" href="a-propos.html">À propos</a></li>
         <li><a class="menu-mobile__lien" href="la-salle.html">La salle</a></li>
+        <li><a class="menu-mobile__lien" href="carte-cadeaux.html">Carte cadeaux</a></li>
         <li><a class="menu-mobile__lien" href="contact.html">Contact</a></li>
       </ul>
     </nav>
     <div class="menu-mobile__bas">
-      <a class="btn btn--or btn--large" href="contact.html">Prendre rendez-vous <svg class="btn__fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--or btn--large" href="contact.html">Réserver <svg class="btn__fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <div class="menu-mobile__contact">
         <a href="tel:+33680775342">06 80 77 53 42</a>
         <a href="mailto:perform.coaching16@gmail.com">perform.coaching16@gmail.com</a>
@@ -95,10 +97,11 @@
     <!-- ========== SECTION 01 / 07 — Vidéo plein cadre ==========
          Montage de 6 extraits (banque vidéo Magnific / Freepik, licence de l'abonnement Weblx) :
          lever de soleil, course au lever du jour, football, rugby, salle de sport, remise en forme.
-         720p sur mobile, 1080p ailleurs, sans son. Lecture lancée par main.js (§ 7), sauf si
-         l'utilisateur préfère réduire les animations : l'affiche (1re image) reste alors fixe. -->
+         720p sur mobile, 1080p ailleurs, sans son. Lecture automatique et continue, sans bouton pause
+         (main.js § 7 la relance si le navigateur la met en pause). -->
     <section class="section section--anthracite video-accueil" id="video" aria-label="Perform Coaching en vidéo">
-      <video class="video-accueil__media" muted loop playsinline preload="metadata"
+      <video class="video-accueil__media" autoplay muted loop playsinline preload="auto"
+             disablepictureinpicture disableremoteplayback
              poster="assets/video/accueil-affiche.jpg" aria-hidden="true" data-video-fond>
         <source src="assets/video/accueil-720.mp4" type="video/mp4" media="(max-width: 760px)">
         <source src="assets/video/accueil-1080.mp4" type="video/mp4">
@@ -107,24 +110,14 @@
       <!-- Logo blanc + nom, au centre, apparition en fondu (titre principal de la page) -->
       <div class="video-accueil__contenu">
         <h1 class="video-accueil__titre">
-          <svg class="video-accueil__logo" viewBox="0 0 99 80" aria-hidden="true" focusable="false">
-            <path fill="currentColor" d="M0.67 76.87Q0 80 3.2 80L18.8 80Q22 80 22.67 76.87L28.99 47.13Q29.65 44 26.45 44L10.85 44Q7.65 44 6.99 47.13Z"/>
-            <path fill="currentColor" d="M30.67 76.87Q30 80 33.2 80L48.8 80Q52 80 52.67 76.87L63.66 25.13Q64.33 22 61.13 22L45.53 22Q42.33 22 41.66 25.13Z"/>
-            <path fill="currentColor" d="M60.67 76.87Q60 80 63.2 80L78.8 80Q82 80 82.67 76.87L98.34 3.13Q99 0 95.8 0L80.2 0Q77 0 76.34 3.13Z"/>
-          </svg>
-          <span class="video-accueil__nom">Perform Coaching</span>
+          <img class="video-accueil__logo" src="assets/img/logo/perform-coaching-fond-sombre.png" width="1200" height="492" alt="Perform Coaching">
           <span class="sr-only"> — coach sportif à Mazères-sur-Salat</span>
         </h1>
       </div>
-
-      <button class="video-accueil__pause" type="button" data-video-pause aria-label="Mettre la vidéo en pause">
-        <svg class="video-accueil__icone-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>
-        <svg class="video-accueil__icone-lecture" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
-      </button>
     </section>
 
     <!-- ========== SECTION 02 / 07 — Résumé « À propos » : texte + 4 vignettes à gauche, photo à droite ========== -->
-    <section class="section coupe-haut" id="a-propos" aria-labelledby="a-propos-titre">
+    <section class="section section--anthracite coupe-haut" id="a-propos" aria-labelledby="a-propos-titre">
       <div class="conteneur presentation resume-coach">
 
         <div class="resume-coach__texte">
@@ -183,24 +176,29 @@
       </div>
     </section>
 
-    <!-- ========== SECTION 03 / 07 — Les 3 coachings (résumé de la page Coaching) ==========
-         Photos reprises de la page Coaching. object-position règle le cadrage (horizontal vertical) -->
-    <section class="section section--anthracite" id="coachings" aria-labelledby="coachings-titre">
-      <div class="conteneur">
+    <!-- ========== SECTION 03 / 07 — Les 6 prestations (résumé de la page Coaching) ==========
+         3 cartes visibles, défilement horizontal avec les flèches de chaque côté (main.js § 8) ou au doigt.
+         object-position règle le cadrage des photos (horizontal vertical) -->
+    <section class="section" id="coachings" aria-labelledby="coachings-titre">
+      <div class="conteneur" data-defile>
         <div class="coachings__entete" data-apparition>
-          <h2 id="coachings-titre">Nos <span class="or">coachings</span></h2>
-          <p>Football, rugby ou santé &amp; forme&nbsp;: des séances sur mesure, adaptées au profil et aux objectifs de chacun.</p>
+          <h2 id="coachings-titre">Nos <span class="or">prestations</span></h2>
+          <p>Football, rugby, santé, salle ou entreprise&nbsp;: un accompagnement sur mesure, adapté aux objectifs de chacun.</p>
         </div>
 
-        <ul class="coachings" role="list">
-          <li data-apparition="1">
+        <div class="defile" data-apparition="1">
+          <button class="defile__bouton defile__bouton--precedent" type="button" data-defile-precedent aria-controls="liste-prestations" aria-label="Prestations précédentes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <ul class="coachings" id="liste-prestations" role="list" data-defile-liste>
+          <li>
             <article class="carte carte--interactive coaching-carte">
               <div class="coaching-carte__photo">
                 <img src="assets/img/coaching-cibles.webp" width="964" height="1286" loading="lazy"
                      style="object-position: 50% 68%" alt="Jeune joueur avec un ballon devant un but équipé de cibles de précision">
               </div>
               <div class="coaching-carte__corps">
-                <h3 class="coaching-carte__titre">Perform <span class="or">Football</span></h3>
+                <h3 class="coaching-carte__titre">Perfectionnement <br><span class="or">football</span></h3>
                 <p class="coaching-carte__resume">Exploiter et développer votre potentiel sur chaque facteur de la performance.</p>
                 <ul class="coaching-carte__points">
                   <li>Séances individuelles ou en groupe</li>
@@ -208,19 +206,19 @@
                   <li>Technique, athlétique, tactique et mental</li>
                   <li>Des entretiens réguliers pour suivre vos progrès</li>
                 </ul>
-                <a class="btn btn--contour btn--petit coaching-carte__lien" href="coaching.html#coaching">En savoir plus<span class="sr-only"> sur Perform Football</span> <svg class="btn__fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <a class="btn btn--contour btn--petit coaching-carte__lien" href="coaching.html#football">En savoir plus<span class="sr-only"> sur le perfectionnement football</span> <svg class="btn__fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               </div>
             </article>
           </li>
 
-          <li data-apparition="2">
+          <li>
             <article class="carte carte--interactive coaching-carte">
               <div class="coaching-carte__photo">
                 <img src="assets/img/rugby-ballons.webp" width="1131" height="1072" loading="lazy"
                      style="object-position: 50% 72%" alt="Jeunes joueurs lançant des ballons de rugby en l'air sur le terrain">
               </div>
               <div class="coaching-carte__corps">
-                <h3 class="coaching-carte__titre">Perform <span class="or">Rugby</span></h3>
+                <h3 class="coaching-carte__titre">Perfectionnement <br><span class="or">rugby</span></h3>
                 <p class="coaching-carte__resume">Un accompagnement sur mesure, avec un gros travail des skills et de la technique individuelle.</p>
                 <ul class="coaching-carte__points">
                   <li>Séances individuelles ou en groupe</li>
@@ -228,76 +226,125 @@
                   <li>Travail poussé des skills</li>
                   <li>Athlétique, tactique et mental</li>
                 </ul>
-                <a class="btn btn--contour btn--petit coaching-carte__lien" href="coaching.html#offre-2">En savoir plus<span class="sr-only"> sur Perform Rugby</span> <svg class="btn__fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <a class="btn btn--contour btn--petit coaching-carte__lien" href="coaching.html#rugby">En savoir plus<span class="sr-only"> sur le perfectionnement rugby</span> <svg class="btn__fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               </div>
             </article>
           </li>
 
-          <li data-apparition="3">
+          <li>
             <article class="carte carte--interactive coaching-carte">
               <div class="coaching-carte__photo">
-                <img src="assets/img/sante-remise-en-forme.jpg" width="1600" height="1067" loading="lazy"
-                     style="object-position: 50% 60%" alt="Séance de remise en forme en extérieur : fente sur une allée de parc">
+                <img src="assets/img/sante-preparation-physique.jpg" width="1600" height="893" loading="lazy"
+                     style="object-position: 50% 50%" alt="Préparation physique en extérieur : exercice d'appuis sur une échelle de rythme">
               </div>
               <div class="coaching-carte__corps">
-                <h3 class="coaching-carte__titre">Santé &amp; <span class="or">forme</span></h3>
-                <p class="coaching-carte__resume">Préparer une échéance, revenir de blessure, se remettre en forme ou s'entraîner à distance.</p>
+                <h3 class="coaching-carte__titre">Préparation physique et <span class="or">réathlétisation</span></h3>
+                <p class="coaching-carte__resume">Préparer une saison ou une échéance, ou reprendre après une blessure.</p>
                 <ul class="coaching-carte__points">
-                  <li>Préparation physique et réathlétisation</li>
+                  <li>Un programme planifié sur mesure</li>
+                  <li>Être performant le jour J</li>
+                  <li>Un accompagnement adapté après une blessure</li>
+                  <li>Limiter le risque de rechute</li>
+                </ul>
+                <a class="btn btn--contour btn--petit coaching-carte__lien" href="coaching.html#preparation-physique">En savoir plus<span class="sr-only"> sur la préparation physique et la réathlétisation</span> <svg class="btn__fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="carte carte--interactive coaching-carte">
+              <div class="coaching-carte__photo">
+                <img src="assets/img/sante-femmes-quarantaine.jpg" width="1600" height="1067" loading="lazy"
+                     style="object-position: 40% 50%" alt="Quatre femmes souriantes en tenue de sport, tapis sous le bras, après une séance en extérieur">
+              </div>
+              <div class="coaching-carte__corps">
+                <h3 class="coaching-carte__titre">Sport santé et <span class="or">remise en forme</span></h3>
+                <p class="coaching-carte__resume">Se remettre en forme, travailler son cardio ou perdre du poids.</p>
+                <ul class="coaching-carte__points">
+                  <li>Des séances adaptées à chaque profil</li>
                   <li>Suivi individuel à domicile ou en extérieur</li>
                   <li>Programmation et suivi en ligne</li>
                   <li>Cours collectifs à 5&nbsp;€ la séance</li>
                 </ul>
-                <a class="btn btn--contour btn--petit coaching-carte__lien" href="coaching.html#offre-3">En savoir plus<span class="sr-only"> sur Santé &amp; forme</span> <svg class="btn__fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <a class="btn btn--contour btn--petit coaching-carte__lien" href="coaching.html#sport-sante">En savoir plus<span class="sr-only"> sur le sport santé et la remise en forme</span> <svg class="btn__fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               </div>
             </article>
           </li>
-        </ul>
+
+          <li>
+            <article class="carte carte--interactive coaching-carte">
+              <div class="coaching-carte__photo">
+                <img src="assets/img/contact-salle.jpg" width="1400" height="933" loading="lazy"
+                     style="object-position: 50% 50%" alt="Zone d'entraînement fonctionnel">
+              </div>
+              <div class="coaching-carte__corps">
+                <h3 class="coaching-carte__titre">Perform' <br><span class="or">Center</span></h3>
+                <p class="coaching-carte__resume">Un espace à taille humaine dédié au sport, à la santé et à la performance.</p>
+                <ul class="coaching-carte__points">
+                  <li>Suivi individualisé</li>
+                  <li>Cours collectifs du mardi au samedi</li>
+                  <li>Marche sportive, Perform' Hybrid, cross training</li>
+                  <li>Accès sur réservation</li>
+                </ul>
+                <a class="btn btn--contour btn--petit coaching-carte__lien" href="coaching.html#perform-center">En savoir plus<span class="sr-only"> sur le Perform' Center</span> <svg class="btn__fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="carte carte--interactive coaching-carte">
+              <div class="coaching-carte__photo">
+                <img src="assets/img/team-building.jpg" width="1600" height="893" loading="lazy"
+                     style="object-position: 60% 50%" alt="Groupe de collègues en tenue de sport qui se tapent dans la main après une séance en plein air">
+              </div>
+              <div class="coaching-carte__corps">
+                <h3 class="coaching-carte__titre">Team building et <span class="or">sport en entreprise</span></h3>
+                <p class="coaching-carte__resume">Amener une nouvelle dynamique et faire bouger vos équipes.</p>
+                <ul class="coaching-carte__points">
+                  <li>Séminaires team building</li>
+                  <li>Cours de sport en entreprise</li>
+                  <li>Posture au travail et prévention des blessures</li>
+                  <li>À vos horaires et selon vos besoins</li>
+                </ul>
+                <a class="btn btn--contour btn--petit coaching-carte__lien" href="coaching.html#entreprises">En savoir plus<span class="sr-only"> sur le team building et le sport en entreprise</span> <svg class="btn__fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </article>
+          </li>
+          </ul>
+          <button class="defile__bouton defile__bouton--suivant" type="button" data-defile-suivant aria-controls="liste-prestations" aria-label="Prestations suivantes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- ========== SECTION 04 / 07 — Séminaires team building & entreprises : texte à gauche, photo à droite ==========
-         Photo : banque d'images Magnific (Freepik), licence de l'abonnement Weblx. object-position règle le cadrage -->
-    <section class="section" id="entreprises" aria-labelledby="entreprises-titre">
-      <div class="conteneur entreprises">
+    <!-- ========== SECTION 04 / 07 — Stages de perfectionnement : photo à gauche, texte à droite ==========
+         Aucune date, lieu ni tarif communiqué : à ajouter ici quand Romain les donnera.
+         Photo avec des mineurs : autorisation des parents à confirmer avant mise en ligne. -->
+    <section class="section section--anthracite stages" id="stages" aria-labelledby="stages-titre">
+      <div class="conteneur stages__grille">
 
-        <div class="entreprises__texte">
-          <h2 id="entreprises-titre" data-apparition>Team building <span class="or">&amp; entreprises</span></h2>
-          <p class="chapo" data-apparition="1">Séminaires, journées de cohésion ou séances régulières&nbsp;: Perform Coaching fait entrer le sport dans votre entreprise, à vos horaires et selon vos besoins.</p>
+        <figure class="stages__photo" data-apparition>
+          <img src="assets/img/coaching-groupe.webp" width="1602" height="1202" loading="lazy" style="object-position: 50% 68%"
+               alt="Photo de groupe : Romain Galy et d'autres éducateurs avec de jeunes joueurs après une séance">
+        </figure>
 
-          <div class="entreprises__bloc" data-apparition="2">
-            <h3>Séminaires team building</h3>
-            <p>Vous souhaitez amener une nouvelle dynamique dans votre société et booster l'investissement de vos équipes&nbsp;? Une journée de team building peut avoir un impact positif sur la performance de l'entreprise.</p>
-            <ul class="entreprises__points">
-              <li>Plus de motivation et d'engagement</li>
-              <li>Créativité et innovation stimulées</li>
-              <li>Une meilleure communication</li>
-              <li>Moins de stress, plus de bien-être</li>
+        <div class="stages__texte">
+          <h2 id="stages-titre" data-apparition>Stages de <span class="or">perfectionnement</span></h2>
+          <p class="stages__chapo" data-apparition="1">Travaillez vos points faibles, franchissez un cap et abordez la saison dans les meilleures conditions.</p>
+          <div data-apparition="2">
+            <p>Ce qu'un stage peut vous apporter&nbsp;:</p>
+            <ul class="stages__points" role="list">
+              <li><strong>Technique&nbsp;:</strong> des gestes plus justes et plus précis</li>
+              <li><strong>Athlétique&nbsp;:</strong> une meilleure condition physique pour la reprise</li>
+              <li><strong>Tactique&nbsp;:</strong> une meilleure lecture du jeu</li>
+              <li><strong>Mental&nbsp;:</strong> plus de confiance au moment de jouer</li>
             </ul>
           </div>
-
-          <div class="entreprises__bloc" data-apparition="3">
-            <h3>Sport en entreprise</h3>
-            <p>Envie de proposer des activités sportives à vos salariés, d'améliorer la posture au travail et de limiter les risques de blessures et de maladies&nbsp;? Une offre hybride, adaptable à votre fonctionnement.</p>
-            <ul class="offre__etiquettes entreprises__cours" aria-label="Cours proposés">
-              <li>Cardio</li>
-              <li>Renforcement musculaire</li>
-              <li>Stretching</li>
-              <li>Circuit training</li>
-              <li>Hyrox</li>
-            </ul>
-          </div>
-
-          <p class="entreprises__action" data-apparition="4">
-            <a class="btn btn--or" href="contact.html">Demander une offre <svg class="btn__fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p class="stages__action" data-apparition="3">
+            <a class="btn btn--or" href="stages.html">Demander les prochaines dates <svg class="btn__fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </p>
         </div>
-
-        <!-- Photo seule, sans fond décalé derrière -->
-        <figure class="entreprises__photo" data-apparition="2">
-          <img src="assets/img/team-building.jpg" width="1600" height="893" loading="lazy" style="object-position: 62% 50%"
-               alt="Groupe de collègues en tenue de sport qui se tapent dans la main après une séance en plein air">
-        </figure>
 
       </div>
     </section>
@@ -305,7 +352,7 @@
     <!-- ========== SECTION 05 / 07 — Avis (3 vignettes, photo en bulle au-dessus) ==========
          Avis réels transmis par Romain : extraits, coupés à la fin d'une phrase.
          Photos de mineurs : autorisation des parents à confirmer avant mise en ligne. -->
-    <section class="section section--anthracite coupe-haut--inverse" id="avis" aria-labelledby="avis-titre">
+    <section class="section section--noir coupe-haut--inverse" id="avis" aria-labelledby="avis-titre">
       <div class="conteneur">
         <div class="avis__entete" data-apparition>
           <h2 id="avis-titre">Ils <span class="or">témoignent</span></h2>
@@ -360,13 +407,13 @@
 
     <!-- ========== SECTION 06 / 07 — Avant-goût de la page « La salle » : photo à gauche, infos clés à droite ==========
          Photo : banque d'images Magnific (Freepik), licence de l'abonnement Weblx. À remplacer par une vraie photo du Perform Center. -->
-    <section class="section" id="salle" aria-labelledby="salle-titre">
+    <section class="section section--anthracite" id="salle" aria-labelledby="salle-titre">
       <div class="conteneur salle-apercu">
 
         <!-- Photo seule, sans fond décalé derrière -->
         <figure class="salle-apercu__photo" data-apparition>
-          <img src="assets/img/salle-apercu.jpg" width="1600" height="1067" loading="lazy" style="object-position: 60% 50%"
-               alt="Salle de sport lumineuse avec rangées d'haltères, cages de musculation et grandes baies vitrées">
+          <img src="assets/img/salle-perform-center.jpg" width="1600" height="1067" loading="lazy" style="object-position: 75% 50%"
+               alt="Petite salle d'entraînement : caisse en bois avec haltères, sac de frappe et barre de musculation">
         </figure>
 
         <div class="salle-apercu__texte">
@@ -386,16 +433,14 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
               </span>
               <span class="salle-apercu__libelle">Horaires</span>
-              <!-- HORAIRES FICTIFS (exemple) : à remplacer par les vrais horaires avant la mise en ligne -->
-              <span class="salle-apercu__valeur">Lun – Ven 6h30 – 21h00 · Sam 8h00 – 13h00</span>
+              <span class="salle-apercu__valeur">Lun – Ven 9h00 – 19h30, sous réserve de disponibilité</span>
             </li>
             <li>
               <span class="salle-apercu__icone" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h-3v11h3M17.5 6.5h3v11h-3M6.5 12h11M6.5 4.5v15M17.5 4.5v15"/></svg>
               </span>
-              <span class="salle-apercu__libelle">Accès libre</span>
-              <!-- TARIF FICTIF (exemple) : à remplacer par le vrai tarif avant la mise en ligne -->
-              <span class="salle-apercu__valeur">Dès 29&nbsp;€ par mois</span>
+              <span class="salle-apercu__libelle">Tarifs</span>
+              <span class="salle-apercu__valeur">Cartes de 10 séances dès 100&nbsp;€</span>
             </li>
           </ul>
 
@@ -418,7 +463,7 @@
 
     <!-- ========== SECTION 07 / 07 — Galerie de 8 photos (séances Perform Coaching) ==========
          Clic sur une photo : visionneuse plein écran. object-position règle le cadrage (horizontal vertical) -->
-    <section class="section section--anthracite" id="galerie" aria-labelledby="galerie-titre">
+    <section class="section" id="galerie" aria-labelledby="galerie-titre">
       <div class="conteneur">
         <div class="galerie__entete" data-apparition>
           <h2 id="galerie-titre">Sur le <span class="or">terrain</span></h2>
@@ -470,12 +515,7 @@
 
         <div class="footer__marque">
           <a class="marque" href="index.html" aria-label="Perform Coaching — retour à l'accueil">
-            <svg class="marque__logo" viewBox="0 0 99 80" aria-hidden="true" focusable="false">
-              <path class="marque__barre" fill="#FFFFFF" d="M0.67 76.87Q0 80 3.2 80L18.8 80Q22 80 22.67 76.87L28.99 47.13Q29.65 44 26.45 44L10.85 44Q7.65 44 6.99 47.13Z"/>
-              <path class="marque__barre" fill="#FFFFFF" d="M30.67 76.87Q30 80 33.2 80L48.8 80Q52 80 52.67 76.87L63.66 25.13Q64.33 22 61.13 22L45.53 22Q42.33 22 41.66 25.13Z"/>
-              <path class="marque__barre marque__barre--or" fill="#E8B23A" d="M60.67 76.87Q60 80 63.2 80L78.8 80Q82 80 82.67 76.87L98.34 3.13Q99 0 95.8 0L80.2 0Q77 0 76.34 3.13Z"/>
-            </svg>
-            <span class="marque__nom">Perform Coaching</span>
+            <img class="marque__logo" src="assets/img/logo/perform-coaching-fond-sombre-480.png" width="480" height="197" alt="Perform Coaching">
           </a>
           <p class="footer__baseline">De l’Individualisation à la Performance</p>
           <ul class="reseaux" aria-label="Réseaux sociaux">
@@ -518,12 +558,11 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
             <a class="footer__lien" href="https://www.google.com/maps/search/?api=1&amp;query=25+rue+Marcel+Loubens+31260+Maz%C3%A8res-sur-Salat" target="_blank" rel="noopener" aria-label="25 rue Marcel Loubens, 31260 Mazères-sur-Salat — voir sur Google Maps (nouvel onglet)">25 rue Marcel Loubens<br>31260 Mazères-sur-Salat</a>
           </p>
-          <!-- HORAIRES FICTIFS (exemple) : à remplacer par les vrais horaires avant la mise en ligne -->
           <ul class="horaires">
-            <li><span class="horaires__jours">Lundi – Vendredi</span><span>6h30 – 21h00</span></li>
-            <li><span class="horaires__jours">Samedi</span><span>8h00 – 13h00</span></li>
-            <li><span class="horaires__jours">Dimanche</span><span>Fermé</span></li>
+            <li><span class="horaires__jours">Lundi – Vendredi</span><span>9h00 – 19h30</span></li>
+            <li><span class="horaires__jours">Samedi</span><span>Cours collectifs</span></li>
           </ul>
+          <p class="horaires__note">Sur réservation, sous réserve de disponibilité.</p>
         </div>
 
       </div>
@@ -534,6 +573,8 @@
           <li><a href="mentions-legales.html">Mentions légales</a></li>
           <li><a href="politique-de-confidentialite.html">Politique de confidentialité</a></li>
           <li><a href="politique-cookies.html">Politique de cookies</a></li>
+          <li><a href="conditions-de-vente.html">Conditions de vente</a></li>
+          <li><a href="retractation.html">Renoncer au contrat ici</a></li>
         </ul>
       </div>
     </div>

@@ -4,6 +4,9 @@
 # Planches de travail internes, à ne pas publier
 _propositions/
 
+# Script du Google Sheet des cartes cadeaux et notice, à ne pas publier
+_carte-cadeau/
+
 # Fichiers système
 Thumbs.db
 desktop.ini
